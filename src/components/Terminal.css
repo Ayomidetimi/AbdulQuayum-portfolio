@@ -1,0 +1,110 @@
+.terminal {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(10, 15, 12, 0.92);
+  border: 1px solid rgba(117, 245, 138, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(117, 245, 138, 0.08);
+  backdrop-filter: blur(12px);
+  min-height: 280px;
+  height: 280px;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 16px;
+  background: rgba(117, 245, 138, 0.06);
+  border-bottom: 1px solid rgba(117, 245, 138, 0.15);
+}
+
+.terminal-header p {
+  color: #9AA7A0;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #75F58A;
+}
+
+.terminal-dots span:nth-child(1) {
+  background: #FF5F57;
+}
+
+.terminal-dots span:nth-child(2) {
+  background: #FEBC2E;
+}
+
+.terminal-dots span:nth-child(3) {
+  background: #28C840;
+}
+
+.terminal-body {
+  padding: 22px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.terminal-body p {
+  margin-bottom: 8px;
+  color: #E5EDE7;
+}
+
+.terminal-prompt {
+  color: #75F58A;
+  margin-right: 9px;
+}
+
+.terminal-output {
+  color: #9AA7A0 !important;
+  padding-left: 20px;
+}
+
+.terminal-success {
+  color: #75F58A !important;
+  padding-left: 20px;
+}
+
+.terminal-cursor {
+  color: #75F58A;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-input-line input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #75F58A;
+  font-family: monospace;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.terminal-input-line input::placeholder {
+  color: #64736A;
+}

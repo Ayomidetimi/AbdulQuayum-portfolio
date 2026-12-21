@@ -1,9 +1,15 @@
-
 nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 25px 60px;
+  background: rgba(11, 15, 16, 0.85);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid #26382C;
 }
 
@@ -48,4 +54,54 @@ nav {
 .nav-button:hover {
   background-color: #75F58A;
   color: #0B0F10;
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 18px 25px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .nav-button {
+    padding: 9px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    padding: 15px 16px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-button {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
 }
