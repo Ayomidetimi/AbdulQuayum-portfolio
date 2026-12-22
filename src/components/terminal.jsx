@@ -1,38 +1,76 @@
 import './Terminal.css';
 import { useEffect, useState, useRef } from 'react';
 
-function Terminal() {
+const bootMessages = [
+  'Initializing digital environment...',
+  'Loading security modules...',
+  'Establishing network connections...',
+  'SYSTEM ONLINE.',
+  'Welcome, visitor.',
+];
 
+function Terminal({ onComplete }) {
   const [visibleLines, setVisibleLines] = useState(0);
   const [command, setCommand] = useState('');
+  const [commandHistory, setCommandHistory] = useState([]);
+
   const inputRef = useRef(null);
 
-  const bootMessages = [
-    'Initializing digital environment...',
-    'Loading security modules...',
-    'Establishing network connections...',
-    'SYSTEM ONLINE.',
-    'Welcome, visitor.',
-  ];
-
   useEffect(() => {
-    const interval = setInterval(() => {
-      setVisibleLines((current) => {
-        if (current >= bootMessages.length) {
-          clearInterval(interval);
-          return current;
-        }
+  const interval = setInterval(() => {
+    setVisibleLines((current) => {
+      if (current >= bootMessages.length) {
+        clearInterval(interval);
+        onComplete()
+        return current;
+      }
 
-        return current + 1;
-      });
-    }, 900);
+      return current + 1;
+    });
+  }, 900);
 
-    return () => clearInterval(interval);
-  }, [bootMessages.length]);
+  return () => clearInterval(interval);
+}, [onComplete]);
+
+  const handleCommand = (e) => {
+    e.preventDefault();
+
+    const enteredCommand = command.trim().toLowerCase();
+
+    if (!enteredCommand) return;
+
+    if (enteredCommand === 'clear') {
+      setCommandHistory([]);
+      setCommand('');
+      return;
+    }
+
+    let response;
+
+    switch (enteredCommand) {
+      case 'help':
+        response = 'Available commands: help, whoami, clear';
+        break;
+
+      case 'whoami':
+        response =
+          'Abdulquayum Alimi | Software Developer | Cybersecurity Enthusiast';
+        break;
+
+      default:
+        response = `Command not found: ${enteredCommand}. Type "help" for available commands.`;
+    }
+
+    setCommandHistory((previous) => [
+      ...previous,
+      { command: enteredCommand, response },
+    ]);
+
+    setCommand('');
+  };
 
   return (
     <div className="terminal">
-
       <div className="terminal-header">
         <div className="terminal-dots">
           <span></span>
@@ -67,28 +105,35 @@ function Terminal() {
           </p>
         ))}
 
-        <div className="terminal-input-line">
-          <form
-            className="terminal-input-line"
-            onSubmit={(e) => {
-              e.preventDefault();
-              console.log('Command entered:', command);
-              setCommand('');
-            }}
-          >
-            <span className="terminal-prompt">➜</span>
+        {commandHistory.map((entry, index) => (
+          <div key={index}>
+            <p>
+              <span className="terminal-prompt">➜</span>
+              {entry.command}
+            </p>
 
-            <input
-              ref={inputRef}
-              type="text"
-              value={command}
-              onChange={(e) => setCommand(e.target.value)}
-              placeholder="Enter a command..."
-              autoComplete="off"
-              spellCheck="false"
-            />
-          </form>
-        </div>
+            <p className="terminal-output">
+              {entry.response}
+            </p>
+          </div>
+        ))}
+
+        <form
+          className="terminal-input-line"
+          onSubmit={handleCommand}
+        >
+          <span className="terminal-prompt">➜</span>
+
+          <input
+            ref={inputRef}
+            type="text"
+            value={command}
+            onChange={(e) => setCommand(e.target.value)}
+            placeholder="Enter a command..."
+            autoComplete="off"
+            spellCheck="false"
+          />
+        </form>
       </div>
     </div>
   );
