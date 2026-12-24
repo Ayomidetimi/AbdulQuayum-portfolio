@@ -6,7 +6,7 @@
 main {
   position: relative;
   min-height: calc(100vh - 118px);
-  overflow: hidden;
+  overflow: clip;
   background-color: #0B0F10;
 }
 
