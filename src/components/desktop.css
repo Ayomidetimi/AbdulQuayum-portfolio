@@ -1,0 +1,114 @@
+.desktop {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  width: 100%;
+  color: #F5F7F5;
+  padding: 30px 50px;
+}
+
+.desktop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #75F58A;
+}
+
+.system-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #75F58A;
+}
+
+.system-status {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: #9AA7A0;
+}
+
+.welcome {
+  margin-top: 100px;
+}
+
+.welcome > p:first-child {
+  color: #75F58A;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.welcome h1 {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin-bottom: 12px;
+}
+
+.welcome > p:last-child {
+  color: #9AA7A0;
+  font-size: 15px;
+}
+
+.desktop-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.desktop-icons button {
+  background: rgba(117, 245, 138, 0.05);
+  border: 1px solid rgba(117, 245, 138, 0.3);
+  border-radius: 10px;
+  color: #F5F7F5;
+  padding: 12px 22px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.desktop-icons button:hover {
+  background: #75F58A;
+  color: #0B0F10;
+  border-color: #75F58A;
+}
+
+.desktop-window {
+  margin-top: 45px;
+  width: 100%;
+  max-width: 850px;
+  min-height: 300px;
+  border: 1px solid rgba(117, 245, 138, 0.25);
+  background: rgba(11, 15, 16, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(117, 245, 138, 0.2);
+  color: #75F58A;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.window-content {
+  padding: 30px;
+}
+
+.window-content h2 {
+  font-size: 22px;
+  color: #75F58A;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.window-content p {
+  color: #9AA7A0;
+  font-size: 14px;
+  line-height: 1.7;
+}

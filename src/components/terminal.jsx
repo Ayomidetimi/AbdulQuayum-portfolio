@@ -16,21 +16,25 @@ function Terminal({ onComplete }) {
 
   const inputRef = useRef(null);
 
+
   useEffect(() => {
-  const interval = setInterval(() => {
-    setVisibleLines((current) => {
-      if (current >= bootMessages.length) {
-        clearInterval(interval);
-        onComplete()
-        return current;
-      }
+    const interval = setInterval(() => {
+      setVisibleLines((current) => {
+        return Math.min(current + 1, bootMessages.length);
+      });
+    }, 1300);
 
-      return current + 1;
-    });
-  }, 900);
+    return () => clearInterval(interval);
+  }, []);
 
-  return () => clearInterval(interval);
-}, [onComplete]);
+
+  useEffect(() => {
+    if (visibleLines === bootMessages.length) {
+      onComplete();
+    }
+  }, [visibleLines, onComplete]);
+
+
 
   const handleCommand = (e) => {
     e.preventDefault();

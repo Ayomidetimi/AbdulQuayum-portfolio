@@ -14,7 +14,7 @@ function NetworkSphere() {
 
   return (
     <mesh ref={sphereRef}>
-      <sphereGeometry args={[3, 50, 50]} />
+      <sphereGeometry args={[2.5, 60, 60]} />
       <meshStandardMaterial
         color="#75F58A"
         wireframe
@@ -32,9 +32,9 @@ function NetworkNodes() {
       const phi = Math.acos(2 * Math.random() - 1);
       const theta = Math.random() * Math.PI * 2;
 
-      const x = 3.03 * Math.sin(phi) * Math.cos(theta);
-      const y = 3.03 * Math.sin(phi) * Math.sin(theta);
-      const z = 3.03 * Math.cos(phi);
+      const x = 2.53 * Math.sin(phi) * Math.cos(theta);
+      const y = 2.53 * Math.sin(phi) * Math.sin(theta);
+      const z = 2.53 * Math.cos(phi);
 
       positions.push(x, y, z);
     }
