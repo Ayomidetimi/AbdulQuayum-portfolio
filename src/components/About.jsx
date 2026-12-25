@@ -20,8 +20,7 @@ function About() {
         </p>
 
         <p className="about-intro">
-          I'm a Chemical Engineering graduate interested in building
-          software and understanding how digital systems work and stay secure.
+          I'm a Chemical Engineering graduate who builds web applications and works on networking and cybersecurity projects. I use software development to create practical solutions while exploring how digital systems communicate and how they can be secured.
         </p>
 
         <div className="about-focus">
@@ -39,12 +38,6 @@ function About() {
             <span>03</span>
             <p>Cloud Security</p>
           </div>
-        </div>
-
-        <div className="about-featured">
-          <span>FEATURED PROJECT</span>
-          <h3>SecureFin</h3>
-          <p>Building a fintech application with security in mind.</p>
         </div>
 
       </div>
