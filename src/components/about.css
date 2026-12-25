@@ -55,6 +55,8 @@
   padding: 22px;
   border: 1px solid rgba(117, 245, 138, 0.35);
   border-radius: 22px;
+  box-sizing: border-box;
+  min-width: 0;
   background:
   radial-gradient(
     circle at 90% 10%,
@@ -139,9 +141,10 @@
 
 @media (max-width: 800px) {
   .about-layout {
-    grid-template-columns: 1fr;
-    max-width: 550px;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+  max-width: 550px;
+}
 
   .about-photo {
     height: 320px;
@@ -160,10 +163,28 @@
   }
 
   .about-info {
-    padding: 20px;
+    padding: 16px;
+    gap: 10px;
+    border-radius: 18px;
   }
 
   .about-info h2 {
-    font-size: 27px;
+    font-size: clamp(25px, 7vw, 30px);
+    letter-spacing: -1px;
+  }
+
+  .about-intro {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .about-role {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .about-focus > div {
+    gap: 12px;
+    padding: 8px 0;
   }
 }

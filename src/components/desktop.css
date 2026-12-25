@@ -136,3 +136,56 @@
   width: 100%;
   padding-bottom: 100px;
 }
+
+@media (max-width: 480px) {
+  .desktop {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .window-content {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .desktop-window {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .desktop-icons button {
+    width: 100%;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 10px;
+  }
+
+  .welcome {
+    margin-top: 80px;
+  }
+
+  .welcome h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  .welcome > p:first-child {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .welcome > p:last-child {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
