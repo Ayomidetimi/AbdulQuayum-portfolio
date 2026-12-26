@@ -1,6 +1,8 @@
 import './project.css';
 import SecureFin from '../assets/securefin-login.png';
 import Ecommerce from '../assets/ecommerce-preview.png';
+import StayNest from '../assets/staynest-preview.png';
+import OSPF from '../assets/ospf-network-preview.png';
 
 function Projects() {
   return (
@@ -93,7 +95,19 @@ function Projects() {
       <div className="project-item">
 
         <div className="project-preview">
-          <span>PROJECT PREVIEW / 003</span>
+          <img
+            src={StayNest}
+            alt="StayNest apartment booking website preview"
+          />
+
+          <a
+            href="https://github.com/Ayomidetimi/staynest"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link"
+          >
+            VIEW SOURCE ↗
+          </a>
         </div>
 
         <div className="project-details">
@@ -119,7 +133,19 @@ function Projects() {
       <div className="project-item">
 
         <div className="project-preview">
-          <span>PROJECT PREVIEW / 004</span>
+          <img
+            src={OSPF}
+            alt="Three-router OSPF network topology in Cisco Packet Tracer"
+          />
+
+          <a
+            href="https://github.com/Ayomidetimi/three-router-ospf-network"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link"
+          >
+            VIEW SOURCE ↗
+          </a>
         </div>
 
         <div className="project-details">
