@@ -1,5 +1,6 @@
 import './project.css';
 import SecureFin from '../assets/securefin-login.png';
+import Ecommerce from '../assets/ecommerce-preview.png';
 
 function Projects() {
   return (
@@ -59,7 +60,19 @@ function Projects() {
       <div className="project-item">
 
         <div className="project-preview">
-          <span>PROJECT PREVIEW / 002</span>
+          <img
+            src={Ecommerce}
+            alt="E-commerce website preview"
+          />
+
+          <a
+            href="https://github.com/Ayomidetimi/react-ecommerce-app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link"
+          >
+            VIEW SOURCE ↗
+          </a>
         </div>
 
         <div className="project-details">
