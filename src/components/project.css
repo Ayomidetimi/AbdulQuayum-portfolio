@@ -1,0 +1,230 @@
+.projects-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.projects-heading {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 850px;
+  margin-bottom: 0;
+}
+
+.projects-heading > p {
+  color: #75F58A;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.projects-heading h2 {
+  color: #F5F7F5;
+  font-size: clamp(60px, 9vw, 110px);
+  font-weight: 700;
+  letter-spacing: -6px;
+  line-height: 0.95;
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+.projects-heading h2 span {
+  color: #75F58A;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.projects-heading > span {
+  display: block;
+  color: #9AA7A0;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.projects-heading-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 520px;
+  margin-top: 45px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(117, 245, 138, 0.3);
+}
+
+.projects-heading-footer span {
+  color: #9AA7A0;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+  min-height: calc(100vh - 60px);
+  box-sizing: border-box;
+  padding: 60px 0;
+}
+
+.project-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 42px 12px 12px;
+  overflow: hidden;
+
+  border: 1px solid rgba(117, 245, 138, 0.2);
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(117, 245, 138, 0.1),
+      transparent 65%
+    ),
+    rgba(8, 12, 13, 0.75);
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(117, 245, 138, 0.04);
+
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.project-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+
+  background:
+    radial-gradient(circle at 16px 15px, #75F58A 3px, transparent 4px),
+    radial-gradient(circle at 30px 15px, #9AA7A0 3px, transparent 4px),
+    radial-gradient(circle at 44px 15px, #9AA7A0 3px, transparent 4px),
+    rgba(20, 27, 25, 0.95);
+
+  border-bottom: 1px solid rgba(117, 245, 138, 0.12);
+}
+
+.project-preview span {
+  color: #75F58A;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 20px;
+  transition: transform 0.5s ease;
+}
+
+.project-preview:hover {
+  border-color: rgba(117, 245, 138, 0.5);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(117, 245, 138, 0.1);
+}
+
+.project-preview:hover img {
+  transform: scale(1.02);
+}
+
+.project-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.project-number {
+  color: #75F58A;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.project-details h3 {
+  color: #F5F7F5;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.project-details > p {
+  color: #9AA7A0;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.project-tech span {
+  padding: 7px 12px;
+  border: 1px solid rgba(117, 245, 138, 0.25);
+  border-radius: 4px;
+  color: #B5C2B9;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  background: rgba(11, 15, 16, 0.3);
+}
+
+.project-status {
+  color: #75F58A;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-top: 5px;
+  padding-left: 10px;
+  border-left: 2px solid #75F58A;
+}
+
+.project-link {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  padding: 12px 16px;
+  color: #75F58A;
+  background: rgba(8, 12, 13, 0.9);
+  border: 1px solid rgba(117, 245, 138, 0.3);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.project-link:hover {
+  background: #75F58A;
+  color: #0B0F10;
+}
+
+@media (max-width: 800px) {
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .project-preview {
+    min-height: 250px;
+  }
+}
