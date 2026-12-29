@@ -1,7 +1,7 @@
 .contact-container {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: #0B0F10;
   color: #F5F7F5;
   padding: 80px 55px 30px;
@@ -9,6 +9,7 @@
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
+  margin-bottom: 0;
 }
 
 .contact-content {
