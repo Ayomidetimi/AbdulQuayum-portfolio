@@ -1,0 +1,121 @@
+.contact-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #0B0F10;
+  color: #F5F7F5;
+  padding: 80px 55px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.contact-content {
+  max-width: 900px;
+  margin: auto 0;
+}
+
+.contact-label {
+  color: #75F58A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.contact-content h1 {
+  font-size: clamp(55px, 9vw, 110px);
+  font-weight: 900;
+  letter-spacing: -5px;
+  line-height: 0.95;
+  margin: 0 0 30px;
+}
+
+.contact-content h1 span {
+  color: #75F58A;
+}
+
+.contact-description {
+  max-width: 450px;
+  color: #9AA7A0;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: #F5F7F5;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(117, 245, 138, 0.5);
+  transition: color 0.3s ease;
+}
+
+.contact-email span {
+  color: #75F58A;
+}
+
+.contact-email:hover {
+  color: #75F58A;
+}
+
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.contact-socials a {
+  display: flex;
+  color: #F5F7F5;
+  font-size: 21px;
+  transition: all 0.3s ease;
+}
+
+.contact-socials a:hover {
+  color: #75F58A;
+  transform: translateY(-4px);
+}
+
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(117, 245, 138, 0.2);
+  color: #9AA7A0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+  .contact-container {
+    padding: 60px 20px 25px;
+  }
+
+  .contact-content h1 {
+    font-size: clamp(42px, 11vw, 70px);
+    letter-spacing: -2px;
+  }
+
+  .contact-description {
+    font-size: 13px;
+  }
+
+  .contact-email {
+    font-size: 14px;
+  }
+
+  .contact-footer {
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+}

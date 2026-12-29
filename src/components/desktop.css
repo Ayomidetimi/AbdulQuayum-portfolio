@@ -134,7 +134,21 @@
   flex-direction: column;
   gap: 100px;
   width: 100%;
-  padding-bottom: 100px;
+  padding-bottom: 0;
+}
+
+.desktop-window#contact {
+  position: relative;
+  display: block;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  flex: none;
+}
+
+.desktop-window#contact .window-content {
+  padding: 0;
+  min-height: 100vh;
 }
 
 @media (max-width: 480px) {
