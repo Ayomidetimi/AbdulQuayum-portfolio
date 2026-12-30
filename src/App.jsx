@@ -6,7 +6,7 @@ import Desktop from './components/desktop';
 
 function App() {
   const [systemReady, setSystemReady] = useState(false);
-  const [activeWindow, setActiveWindow] = useState('about');
+  const [activeWindow, setActiveWindow] = useState('home');
 
   const handleBootComplete = useCallback(() => {
   setSystemReady(true);

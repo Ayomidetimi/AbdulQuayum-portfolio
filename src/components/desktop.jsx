@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import './desktop.css';
 import About from './About';
 import Projects from './Projects';
@@ -6,27 +6,6 @@ import Skills from './skills';
 import Contact from './contact';
 
 function Desktop({ activeWindow, setActiveWindow }) {
-
-  const [aboutHeaderFixed, setAboutHeaderFixed] = useState(false);
-  const aboutHeaderRef = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const header = aboutHeaderRef.current;
-
-      if (header) {
-        const headerTop = header.getBoundingClientRect().top;
-        setAboutHeaderFixed(headerTop <= 60);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   useEffect(() => {
     const sections = document.querySelectorAll('.desktop-window');
@@ -69,16 +48,21 @@ function Desktop({ activeWindow, setActiveWindow }) {
 
   return (
     <div className="desktop">
-      {!aboutHeaderFixed && (
-        <header className="desktop-header">
+      <header className="desktop-header">
+        <div className="header-left">
           <p className="system-name">QUAYUM.OS</p>
+          {activeWindow !== 'home' && (
+            <p className="active-section">
+              {activeWindow.toUpperCase()}
+            </p>
+          )}
+        </div>
 
-          <div className="system-status">
-            <span className="status-indicator"></span>
-            SYSTEM ONLINE
-          </div>
-        </header>
-      )}
+        <div className="system-status">
+          <span className="status-indicator"></span>
+          SYSTEM ONLINE
+        </div>
+      </header>
 
       <section className="desktop-content">
         <div className="desktop-intro">
@@ -104,10 +88,6 @@ function Desktop({ activeWindow, setActiveWindow }) {
         <div className="desktop-sections">
 
           <section className="desktop-window" id="about">
-            <div className="window-header" ref={aboutHeaderRef}>
-              <span>ABOUT</span>
-              <span>QUAYUM.OS</span>
-            </div>
 
             <div className="window-content">
               <About />
@@ -115,10 +95,6 @@ function Desktop({ activeWindow, setActiveWindow }) {
           </section>
 
           <section className="desktop-window" id="projects">
-            <div className="window-header">
-              <span>PROJECTS</span>
-              <span>QUAYUM.OS</span>
-            </div>
 
             <div className="window-content">
               <Projects />
@@ -126,10 +102,6 @@ function Desktop({ activeWindow, setActiveWindow }) {
           </section>
 
           <section className="desktop-window" id="skills">
-            <div className="window-header">
-              <span>SKILLS</span>
-              <span>QUAYUM.OS</span>
-            </div>
 
             <div className="window-content">
               <Skills />
@@ -137,10 +109,6 @@ function Desktop({ activeWindow, setActiveWindow }) {
           </section>
 
           <section className="desktop-window" id="contact">
-            <div className="window-header">
-              <span>CONTACT</span>
-              <span>QUAYUM.OS</span>
-            </div>
 
             <div className="window-content">
               <Contact />
