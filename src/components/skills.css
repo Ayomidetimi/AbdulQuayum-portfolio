@@ -1,7 +1,9 @@
 
-/* Skills Section */
+/* MAIN SECTION */
 
 .desktop-window#skills {
+  width: 100%;
+  max-width: 1000px;
   min-height: 100vh;
   margin: 0 auto;
   display: flex;
@@ -17,12 +19,14 @@
   box-sizing: border-box;
 }
 
+/* SKILLS LAYOUT */
+
 .skills-container {
   width: 100%;
   max-width: 1100px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 45px 20px;
+  padding: 40px 20px;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 35px;
@@ -31,7 +35,7 @@
   color: #F5F7F5;
 }
 
-/* Introduction */
+/* INTRODUCTION */
 
 .skills-intro {
   padding: 15px 10px;
@@ -85,7 +89,7 @@
   transform: translateY(-3px);
 }
 
-/* Sliding Skills */
+/* SLIDER */
 
 .skills-right {
   width: 100%;
@@ -149,6 +153,8 @@
   gap: 10px;
 }
 
+/* SKILL TILES */
+
 .skill-tile {
   position: relative;
   min-height: 85px;
@@ -201,7 +207,7 @@
   line-height: 1.3;
 }
 
-/* Slider Controls */
+/* SLIDER CONTROLS */
 
 .skills-controls {
   display: flex;
@@ -262,13 +268,19 @@
   box-shadow: 0 0 10px rgba(0, 239, 203, 0.5);
 }
 
-/* Tablet */
+/* TABLET */
 
 @media (max-width: 800px) {
+  .desktop-window#skills,
+  .desktop-window#skills .window-content {
+    min-height: auto;
+  }
+
   .skills-container {
+    min-height: 100vh;
     grid-template-columns: 1fr;
     gap: 30px;
-    padding: 45px 10px;
+    padding: 50px 10px;
     align-content: center;
   }
 
@@ -281,11 +293,11 @@
   }
 }
 
-/* Mobile */
+
 
 @media (max-width: 480px) {
   .skills-container {
-    padding: 35px 5px;
+    padding: 40px 5px;
     gap: 25px;
   }
 
