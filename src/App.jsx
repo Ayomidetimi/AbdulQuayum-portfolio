@@ -1,7 +1,9 @@
+
 import { useState, useCallback } from 'react';
 import './App.css';
+
 import ThreeBackground from './components/ThreeBackground';
-import Terminal from './components/terminal';
+import BootScreen from './components/BootScreen';
 import Desktop from './components/desktop';
 
 function App() {
@@ -9,24 +11,26 @@ function App() {
   const [activeWindow, setActiveWindow] = useState('home');
 
   const handleBootComplete = useCallback(() => {
-  setSystemReady(true);
-}, []);
+    setSystemReady(true);
+  }, []);
 
   return (
     <main>
-      <div className="three-background">
-        <ThreeBackground />
-      </div>
+      {systemReady && (
+        <div className="three-background">
+          <ThreeBackground />
+        </div>
+      )}
 
       {!systemReady ? (
-        <div className="boot-screen">
-          <Terminal onComplete={handleBootComplete} />
-        </div>
+        <BootScreen onComplete={handleBootComplete} />
       ) : (
-        <Desktop 
-          activeWindow={activeWindow} 
-          setActiveWindow={setActiveWindow}
-        />
+        <div className="portfolio-enter">
+          <Desktop
+            activeWindow={activeWindow}
+            setActiveWindow={setActiveWindow}
+          />
+        </div>
       )}
     </main>
   );

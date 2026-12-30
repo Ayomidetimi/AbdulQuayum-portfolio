@@ -23,7 +23,6 @@ main {
   position: relative;
   z-index: 1;
   padding: 110px 60px;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -1,0 +1,278 @@
+
+/* FULL SCREEN BOOT EXPERIENCE */
+.boot-screen-content {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+
+  background: #050807;
+  color: #F5F7F5;
+
+  overflow: hidden;
+
+  animation: bootFadeIn 1s ease both;
+}
+
+/* SUBTLE BACKGROUND GLOW */
+.boot-screen-content::before {
+  content: "";
+  position: absolute;
+
+  width: 550px;
+  height: 550px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(117, 245, 138, 0.055),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* CENTRAL CONTENT */
+.boot-center {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 520px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* SYSTEM LABEL */
+.boot-system-label {
+  color: #9AA7A0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+
+  margin-bottom: 25px;
+}
+
+/* QUAYUM.OS LOGO */
+.boot-logo {
+  color: #F5F7F5;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 700;
+  letter-spacing: -4px;
+
+  margin: 0;
+}
+
+.boot-logo span {
+  color: #75F58A;
+}
+
+/* VERSION */
+.boot-version {
+  color: #64736A;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  margin-top: 15px;
+}
+
+/* LOADING SECTION */
+.boot-loading-section {
+  width: 100%;
+  max-width: 380px;
+
+  margin-top: 65px;
+  text-align: left;
+}
+
+/* CURRENT BOOT MESSAGE */
+.boot-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 22px;
+
+  color: #A8B5AB;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: .3px;
+
+  margin-bottom: 16px;
+}
+
+/* STATUS INDICATOR */
+.boot-status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #75F58A;
+
+  box-shadow: 0 0 10px rgba(117, 245, 138, .8);
+
+  animation: statusPulse 1.2s ease-in-out infinite;
+}
+
+/* PROGRESS TRACK */
+.boot-progress-track {
+  width: 100%;
+  height: 2px;
+
+  background: rgba(117, 245, 138, .12);
+  overflow: hidden;
+}
+
+/* PROGRESS FILL */
+.boot-progress-fill {
+  height: 100%;
+
+  background: #75F58A;
+
+  box-shadow: 0 0 12px rgba(117, 245, 138, .6);
+
+  transition: width .08s linear;
+}
+
+/* PROGRESS INFORMATION */
+.boot-progress-info {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 12px;
+
+  color: #64736A;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* COMPLETION MESSAGE */
+.boot-complete {
+  margin-top: 30px;
+
+  color: #75F58A;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+
+  animation: completeAppear .6s ease both;
+}
+
+/* FOOTER */
+.boot-screen-footer {
+  position: absolute;
+  bottom: 30px;
+  left: 35px;
+  right: 35px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #536057;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ENTRANCE ANIMATION */
+@keyframes bootFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* STATUS PULSE */
+@keyframes statusPulse {
+  50% {
+    opacity: .35;
+    box-shadow: 0 0 3px rgba(117, 245, 138, .3);
+  }
+}
+
+/* COMPLETION ANIMATION */
+@keyframes completeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* EXIT ANIMATION */
+.boot-screen-content.boot-screen-exit {
+  animation: bootScreenExit .9s cubic-bezier(.65, 0, .35, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes bootScreenExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.035);
+    filter: blur(8px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .boot-screen-content {
+    padding: 20px;
+  }
+
+  .boot-system-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .boot-logo {
+    letter-spacing: -3px;
+  }
+
+  .boot-loading-section {
+    margin-top: 50px;
+  }
+
+  .boot-message {
+    font-size: 10px;
+  }
+
+  .boot-screen-footer {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
