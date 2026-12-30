@@ -158,14 +158,31 @@
 }
 
 @media (max-width: 480px) {
+  .about-layout {
+    gap: 25px;
+    max-width: 100%;
+    align-items: start;
+  }
+
   .about-photo {
     height: 260px;
   }
 
   .about-info {
-    padding: 16px;
+    padding: 0;
     gap: 10px;
-    border-radius: 18px;
+
+    /* Remove the card appearance */
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    animation: none;
+
+    /* Align content to the left */
+    align-items: flex-start;
+    text-align: left;
   }
 
   .about-info h2 {
@@ -181,6 +198,10 @@
   .about-role {
     font-size: 12px;
     line-height: 1.6;
+  }
+
+  .about-focus {
+    width: 100%;
   }
 
   .about-focus > div {
