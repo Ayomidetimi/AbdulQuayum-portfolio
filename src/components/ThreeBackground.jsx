@@ -1,10 +1,12 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useRef, useState } from 'react'
-
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useRef, useState } from 'react';
 
 function NetworkSphere() {
-
   const sphereRef = useRef();
+  const { viewport } = useThree();
+
+  const isMobile = viewport.width < 6;
+  const sphereSize = isMobile ? 1.7 : 2.5;
 
   useFrame((state, delta) => {
     sphereRef.current.rotation.y += delta * 0.08;
@@ -14,27 +16,35 @@ function NetworkSphere() {
 
   return (
     <mesh ref={sphereRef}>
-      <sphereGeometry args={[2.5, 60, 60]} />
-      <meshStandardMaterial
-        color="#75F58A"
-        wireframe
+      <sphereGeometry
+        args={[
+          sphereSize,
+          isMobile ? 28 : 60,
+          isMobile ? 28 : 60
+        ]}
       />
+      <meshStandardMaterial color="#75F58A" wireframe />
     </mesh>
   );
 }
 
-
 function NetworkNodes() {
+  const { viewport } = useThree();
+
+  const isMobile = viewport.width < 6;
+  const radius = isMobile ? 1.18 : 2.53;
+  const nodeCount = isMobile ? 45 : 100;
+
   const [network] = useState(() => {
     const positions = [];
 
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < nodeCount; i++) {
       const phi = Math.acos(2 * Math.random() - 1);
       const theta = Math.random() * Math.PI * 2;
 
-      const x = 2.53 * Math.sin(phi) * Math.cos(theta);
-      const y = 2.53 * Math.sin(phi) * Math.sin(theta);
-      const z = 2.53 * Math.cos(phi);
+      const x = radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.sin(phi) * Math.sin(theta);
+      const z = radius * Math.cos(phi);
 
       positions.push(x, y, z);
     }
@@ -103,28 +113,31 @@ function NetworkNodes() {
   );
 }
 
-
 function Particles() {
-
   const particlesRef = useRef();
+  const { viewport } = useThree();
+
+  const isMobile = viewport.width < 6;
+  const particleRadius = isMobile ? 7 : 10;
+  const particleSize = isMobile ? 0.025 : 0.035;
 
   useFrame((state, delta) => {
     particlesRef.current.rotation.y += delta * 0.025;
     particlesRef.current.rotation.x += delta * 0.01;
   });
+
   return (
     <points ref={particlesRef}>
-      <sphereGeometry args={[10, 40, 40]} />
+      <sphereGeometry args={[particleRadius, 40, 40]} />
       <pointsMaterial
         color="#75F58A"
-        size={0.035}
+        size={particleSize}
         transparent
         opacity={0.7}
       />
     </points>
   );
 }
-
 
 function ThreeBackground() {
   return (
