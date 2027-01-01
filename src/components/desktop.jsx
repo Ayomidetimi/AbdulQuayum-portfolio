@@ -9,6 +9,9 @@ import Contact from './contact';
 
 function Desktop({ activeWindow, setActiveWindow }) {
   const [showSectionNav, setShowSectionNav] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navItems = ['about', 'projects', 'skills', 'contact'];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,6 +52,8 @@ function Desktop({ activeWindow, setActiveWindow }) {
       behavior: 'smooth',
       block: 'start',
     });
+
+    setMenuOpen(false);
   };
 
   return (
@@ -64,17 +69,48 @@ function Desktop({ activeWindow, setActiveWindow }) {
             </div>
           </>
         ) : (
-          <nav className="desktop-nav">
-            {['about', 'projects', 'skills', 'contact'].map((item) => (
-              <button
-                key={item}
-                className={activeWindow === item ? 'active' : ''}
-                onClick={() => handleWindowClick(item)}
-              >
-                {item.toUpperCase()}
-              </button>
-            ))}
-          </nav>
+          <>
+            {/* DESKTOP NAVIGATION */}
+            <nav className="desktop-nav">
+              {navItems.map((item) => (
+                <button
+                  key={item}
+                  className={activeWindow === item ? 'active' : ''}
+                  onClick={() => handleWindowClick(item)}
+                >
+                  {item.toUpperCase()}
+                </button>
+              ))}
+            </nav>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              className={`mobile-menu-button ${menuOpen ? 'menu-active' : ''}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            {/* MOBILE DROPDOWN */}
+            <nav className={`mobile-dropdown ${menuOpen ? 'dropdown-open' : ''}`}>
+              {navItems.map((item) => (
+                <button
+                  key={item}
+                  className={activeWindow === item ? 'active' : ''}
+                  onClick={() => handleWindowClick(item)}
+                >
+                  <span>{item.toUpperCase()}</span>
+                  <span className="mobile-nav-indicator">
+                    {activeWindow === item ? '●' : '→'}
+                  </span>
+                </button>
+              ))}
+            </nav>
+          </>
         )}
       </header>
 
@@ -87,7 +123,7 @@ function Desktop({ activeWindow, setActiveWindow }) {
           </div>
 
           <div className="desktop-icons">
-            {['about', 'projects', 'skills', 'contact'].map((item) => (
+            {navItems.map((item) => (
               <button
                 key={item}
                 className={activeWindow === item ? 'active' : ''}
