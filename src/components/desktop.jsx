@@ -6,6 +6,7 @@ import About from './About';
 import Projects from './Projects';
 import Skills from './skills';
 import Contact from './contact';
+import profileImage from '../assets/profile.jpeg';
 
 function Desktop({ activeWindow, setActiveWindow }) {
   const [showSectionNav, setShowSectionNav] = useState(false);
@@ -59,59 +60,55 @@ function Desktop({ activeWindow, setActiveWindow }) {
   return (
     <div className="desktop">
       <header className="desktop-header">
-        {!showSectionNav ? (
-          <>
-            <p className="system-name">QUAYUM.OS</p>
+        <div className="header-brand">
+          <img src={profileImage} alt="Abdulquayum Alimi" />
+          <p className="system-name">QUAYUM.OS</p>
+        </div>
 
-            <div className="system-status">
-              <span className="status-indicator"></span>
-              SYSTEM ONLINE
-            </div>
-          </>
-        ) : (
-          <>
-            {/* DESKTOP NAVIGATION */}
-            <nav className="desktop-nav">
-              {navItems.map((item) => (
-                <button
-                  key={item}
-                  className={activeWindow === item ? 'active' : ''}
-                  onClick={() => handleWindowClick(item)}
-                >
-                  {item.toUpperCase()}
-                </button>
-              ))}
-            </nav>
-
-            {/* MOBILE MENU BUTTON */}
-            <button
-              className={`mobile-menu-button ${menuOpen ? 'menu-active' : ''}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={menuOpen}
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-
-            {/* MOBILE DROPDOWN */}
-            <nav className={`mobile-dropdown ${menuOpen ? 'dropdown-open' : ''}`}>
-              {navItems.map((item) => (
-                <button
-                  key={item}
-                  className={activeWindow === item ? 'active' : ''}
-                  onClick={() => handleWindowClick(item)}
-                >
-                  <span>{item.toUpperCase()}</span>
-                  <span className="mobile-nav-indicator">
-                    {activeWindow === item ? '●' : '→'}
-                  </span>
-                </button>
-              ))}
-            </nav>
-          </>
+        {!showSectionNav && (
+          <div className="system-status">
+            <span className="status-indicator"></span>
+            SYSTEM ONLINE
+          </div>
         )}
+
+        {showSectionNav && (
+          <nav className="desktop-nav">
+            {navItems.map((item) => (
+              <button
+                key={item}
+                className={activeWindow === item ? 'active' : ''}
+                onClick={() => handleWindowClick(item)}
+              >
+                {item.toUpperCase()}
+              </button>
+            ))}
+          </nav>
+        )}
+
+        <button
+          className={`mobile-menu-button ${menuOpen ? 'menu-active' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav className={`mobile-dropdown ${menuOpen ? 'dropdown-open' : ''}`}>
+          {navItems.map((item) => (
+            <button
+              key={item}
+              className={activeWindow === item ? 'active' : ''}
+              onClick={() => handleWindowClick(item)}
+            >
+              {item.toUpperCase()}
+              {activeWindow === item && <span>●</span>}
+            </button>
+          ))}
+        </nav>
       </header>
 
       <section className="desktop-content">
