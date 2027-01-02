@@ -22,7 +22,50 @@ function Projects() {
   const [progress, setProgress] = useState(0);
   const [activeProject, setActiveProject] = useState(0);
 
-  // Update the progress bar and detect the centered project
+  const projects = [
+    {
+      image: SecureFin,
+      alt: 'SecureFin dashboard preview',
+      number: '01 / FINTECH',
+      title: 'SecureFin',
+      description:
+        'A fintech application focused on authentication, account management and secure application development.',
+      technologies: ['React', 'Express', 'MongoDB'],
+      status: 'IN PROGRESS',
+      link: 'https://github.com/Ayomidetimi/Secure-fin',
+    },
+    {
+      image: Ecommerce,
+      alt: 'E-commerce website preview',
+      number: '02 / E-COMMERCE',
+      title: 'E-commerce Website',
+      description:
+        'An e-commerce website built while following the SuperSimpleDev tutorial, applying frontend development concepts through a practical project.',
+      technologies: [],
+      link: 'https://github.com/Ayomidetimi/react-ecommerce-app',
+    },
+    {
+      image: StayNest,
+      alt: 'StayNest apartment booking website preview',
+      number: '03 / WEB APPLICATION',
+      title: 'StayNest',
+      description:
+        'An apartment rental and booking demo featuring property listings, a booking flow, booking confirmation and simulated payments.',
+      technologies: ['React', 'Vite', 'CSS'],
+      link: 'https://github.com/Ayomidetimi/staynest',
+    },
+    {
+      image: OSPF,
+      alt: 'Three-router OSPF network topology',
+      number: '04 / NETWORKING',
+      title: 'Three-Router OSPF Network',
+      description:
+        'A network simulation built in Cisco Packet Tracer, connecting three separate LANs through OSPF routing. The lab demonstrates router configuration, network communication and connectivity testing.',
+      technologies: ['Cisco Packet Tracer', 'OSPF', 'Networking'],
+      link: 'https://github.com/Ayomidetimi/three-router-ospf-network',
+    },
+  ];
+
   useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -69,7 +112,6 @@ function Projects() {
     };
   }, []);
 
-  // Start dragging
   const handleMouseDown = (e) => {
     if (e.button !== 0) return;
 
@@ -81,7 +123,6 @@ function Projects() {
     setIsDragging(true);
   };
 
-  // Move projects with the mouse
   const handleMouseMove = (e) => {
     if (!dragRef.current.isDragging) return;
 
@@ -97,7 +138,6 @@ function Projects() {
       dragRef.current.scrollLeft - distance * 2;
   };
 
-  // Stop dragging
   const stopDragging = () => {
     if (!dragRef.current.isDragging) return;
 
@@ -105,7 +145,6 @@ function Projects() {
     setIsDragging(false);
   };
 
-  // Prevent accidental clicks after dragging
   const handleClickCapture = (e) => {
     if (dragRef.current.hasDragged) {
       e.preventDefault();
@@ -114,7 +153,6 @@ function Projects() {
     }
   };
 
-  // Allow clicking the progress bar to move through projects
   const handleProgressClick = (e) => {
     const bar = progressRef.current;
     const slider = sliderRef.current;
@@ -131,54 +169,9 @@ function Projects() {
     });
   };
 
-  const projects = [
-    {
-      image: SecureFin,
-      alt: 'SecureFin dashboard preview',
-      number: '01 / FINTECH',
-      title: 'SecureFin',
-      description:
-        'A fintech application focused on authentication, account management and secure application development.',
-      technologies: ['React', 'Express', 'MongoDB'],
-      status: 'IN PROGRESS',
-      link: 'https://github.com/Ayomidetimi/Secure-fin',
-    },
-    {
-      image: Ecommerce,
-      alt: 'E-commerce website preview',
-      number: '02 / E-COMMERCE',
-      title: 'E-commerce Website',
-      description:
-        'An e-commerce website built while following the SuperSimpleDev tutorial, applying frontend development concepts through a practical project.',
-      technologies: [],
-      link: 'https://github.com/Ayomidetimi/react-ecommerce-app',
-    },
-    {
-      image: StayNest,
-      alt: 'StayNest apartment booking website preview',
-      number: '03 / WEB APPLICATION',
-      title: 'StayNest',
-      description:
-        'An apartment rental and booking demo featuring property listings, a booking flow, booking confirmation and simulated payments.',
-      technologies: ['React', 'Vite', 'CSS'],
-      link: 'https://github.com/Ayomidetimi/staynest',
-    },
-    {
-      image: OSPF,
-      alt: 'Three-router OSPF network topology',
-      number: '04 / NETWORKING',
-      title: 'Three-Router OSPF Network',
-      description:
-        'A network simulation built in Cisco Packet Tracer, connecting three separate LANs through OSPF routing. The lab demonstrates router configuration, network communication and connectivity testing.',
-      technologies: ['Cisco Packet Tracer', 'OSPF', 'Networking'],
-      link: 'https://github.com/Ayomidetimi/three-router-ospf-network',
-    },
-  ];
-
   return (
     <div className="projects-container">
 
-      {/* PROJECTS INTRODUCTION */}
       <div className="projects-heading">
         <p>PORTFOLIO / SELECTED WORK</p>
 
@@ -196,7 +189,59 @@ function Projects() {
         </div>
       </div>
 
-      {/* HORIZONTAL PROJECT SLIDER */}
+      <div className="mobile-projects">
+        {projects.map((project, index) => (
+          <article className="mobile-project" key={project.number}>
+
+            <div className="mobile-project-heading">
+              <span className="mobile-project-index">
+                PROJECT / 0{index + 1}
+              </span>
+
+              <span className="mobile-project-category">
+                {project.number.split('/')[1].trim()}
+              </span>
+            </div>
+
+            <div className="mobile-project-preview">
+              <img src={project.image} alt={project.alt} />
+            </div>
+
+            <div className="mobile-project-details">
+              <h3>{project.title}</h3>
+
+              <p>{project.description}</p>
+
+              {project.technologies.length > 0 && (
+                <div className="mobile-project-tech">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+              )}
+
+              {project.status && (
+                <span className="mobile-project-status">
+                  {project.status}
+                </span>
+              )}
+
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mobile-project-link"
+              >
+                EXPLORE SOURCE <span>↗</span>
+              </a>
+            </div>
+
+            <div className="mobile-project-divider"></div>
+
+          </article>
+        ))}
+      </div>
+
       <div
         className={`project-slider ${isDragging ? 'is-dragging' : ''}`}
         ref={sliderRef}
@@ -254,7 +299,6 @@ function Projects() {
         ))}
       </div>
 
-      {/* BOTTOM PROGRESS BAR */}
       <div
         className="project-progress"
         ref={progressRef}
