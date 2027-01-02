@@ -318,7 +318,34 @@
 }
 
 @media (max-width: 480px) {
-  
+  .projects-heading {
+    min-height: auto;
+    justify-content: center;
+    padding: 35px 0 20px;
+  }
+
+  .projects-heading > p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .projects-heading h2 {
+    font-size: clamp(38px, 10vw, 48px);
+    letter-spacing: -2.5px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .projects-heading > span {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .projects-heading-footer {
+    margin-top: 20px;
+    padding-top: 12px;
+  }
 
   .project-slider,
   .project-progress,
